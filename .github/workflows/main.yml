@@ -27,7 +27,7 @@ jobs:
       - name: Accept Android SDK licenses and install build tools
         run: |
           yes | sdkmanager --licenses
-          sdkmanager "build-tools;34.0.0"
+          sdkmanager "platform-tools" "platforms;android-31" "build-tools;34.0.0"
 
       - name: Set up Python 3.10
         uses: actions/setup-python@v5
@@ -48,8 +48,14 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install --user buildozer==1.6.0 Cython==0.29.33
 
+      - name: Configure Buildozer Android SDK
+        run: |
+          mkdir -p "$ANDROID_HOME/tools/bin"
+          ln -sf "$(command -v sdkmanager)" "$ANDROID_HOME/tools/bin/sdkmanager"
+          sed -i "/^\[buildozer\]/i android.sdk_path = $ANDROID_HOME\nandroid.skip_update = True" buildozer.spec
+
       - name: Build APK
-        run: yes | buildozer -v android debug
+        run: buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
