@@ -8,6 +8,7 @@ version = 1.0
 requirements = python3,kivy
 orientation = portrait
 fullscreen = 0
+android.api = 35
 p4a.branch = v2026.05.09
 
 [buildozer]
