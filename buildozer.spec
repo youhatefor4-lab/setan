@@ -1,8 +1,8 @@
 [app]
 title = Catatan Harian App
-package.name = catatan.harianapp
+package.name = catatanharianapp
 package.domain = org.test
-source.dir =.
+source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,txt
 version = 1.0
 requirements = python3,kivy
